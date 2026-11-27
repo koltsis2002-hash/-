@@ -27,6 +27,8 @@ This repository is newly initialized and currently empty. This CLAUDE.md serves 
 ```
 /
 ├── CLAUDE.md          # This file — AI assistant guidance
+├── .claude/skills/
+│   └── motionsites-web-builder/  # Vendored MotionSites skill (MIT, from Motionsites-AI/claude-skill)
 └── ...                # Project files to be added
 ```
 
