@@ -20,7 +20,8 @@
 - Το ερωτηματολόγιο αναγκών που υπάρχει ήδη: https://koltsis2002-hash.github.io/--questionnaire/
 
 ## Τεχνικά
-- Vite + React + TypeScript, με CSS στο `src/index.css` (όχι Tailwind στην πράξη). Το 3D είναι με three.js, στο `src/Fx.tsx`.
+- Vite + React + TypeScript, με CSS στο `src/index.css` (όχι Tailwind στην πράξη). Τα εφέ (βάθος στην πρώτη οθόνη, κλίση καρτών, εμφάνιση με κύλιση) είναι στο `src/Fx.tsx`, χωρίς three.js.
+- Η φωτογραφία χωρίς φόντο είναι στο `src/cutout.webp` (βγήκε με `rembg` από το `src/photo.jpg`).
 - `npm install`, μετά `npm run dev` για δοκιμή και `npm run build` για το τελικό (φάκελος `dist/`).
 - Σελίδες με `#hash` (στο `src/App.tsx`): arxiki, idiotes, epixeiriseis, ergaleia (syntaxi, checkup, kefalaia, konta), blog, arthro-*, epikoinonia, rantevou, programmata, aporrito.
 - Δεδομένα: `src/data.ts` · Εργαλεία (υπολογιστής σύνταξης, τεστ κάλυψης): `src/Tools.tsx`.

@@ -1,9 +1,9 @@
-import { useEffect, useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import { CATS, type Cat, PROGRAMS, POSTS, INDIVIDUALS, BUSINESS, TOPICS } from './data'
-import photo from './photo'
+import cutout from './cutout.webp'
 import mark from './mark'
 import logo from './logo'
-import { Hero3D, useFx } from './Fx'
+import { useDepth, useFx } from './Fx'
 import { Pension, Checkup, ToolsPage, Funds, Near } from './Tools'
 
 const PHONE = '6989118348'
@@ -19,32 +19,44 @@ function Posts() {
     </a>))}</div>
 }
 
+function Words({ text, from = 0 }: { text: string; from?: number }) {
+  return <>{text.split(' ').map((w, i) => <span key={i}>{i > 0 && ' '}<span className="w" style={{ ['--d' as string]: from + i }}>{w}</span></span>)}</>
+}
+
 function Home() {
+  const hero = useRef<HTMLElement>(null)
+  useDepth(hero)
   return <>
-    <section className="hero bio-hero" id="sxetika">
-      <div className="blob" aria-hidden="true" />
-      <div className="stage"><Hero3D /><figure className="portrait"><img src={photo} alt="Ο Χρήστος Κόλτσης" /><figcaption><b>Χρήστος Κόλτσης</b><span>Ασφαλιστικός &amp; Χρηματοοικονομικός Σύμβουλος</span></figcaption></figure></div>
+    <section className="hero2" id="sxetika" ref={hero}>
+      <div className="sig" aria-hidden="true">ΚΟΛΤΣΗΣ</div>
+      <div className="hero-copy">
+        <span className="tag rise" style={{ ['--d' as string]: 0 }}>Γεια σου, είμαι ο Χρήστος</span>
+        <h1 className="hero-title"><Words text="Ο σύμβουλός σου για" /> <em><Words text="ό,τι μετράει" from={4} /></em></h1>
+        <p className="rise" style={{ ['--d' as string]: 7 }}>Ασφαλιστικός και χρηματοοικονομικός σύμβουλος στην Έδεσσα. Σε ακούω πρώτα, σου εξηγώ απλά και αποφασίζεις εσύ.</p>
+        <div className="actions rise" style={{ ['--d' as string]: 8 }}><a className="btn" href="#rantevou">Ας γνωριστούμε</a><a className="btn ghost" href={'tel:' + PHONE}>{PHONE}</a></div>
+      </div>
+      <figure className="cut"><img src={cutout} alt="Ο Χρήστος Κόλτσης" width={447} height={897} /></figure>
+    </section>
+
+    <section className="about2">
       <div className="bio">
-        <span className="tag">Γεια σου, είμαι ο Χρήστος</span>
-        <h1>Ο σύμβουλός σου για <em>ό,τι μετράει</em></h1>
-        <p>Είμαι οικονομολόγος και συνεργάζομαι με τη NN Hellas ως ασφαλιστικός και χρηματοοικονομικός σύμβουλος. Έχω έδρα την Έδεσσα και βοηθάω οικογένειες και επιχειρήσεις σε όλη τη Βόρεια Ελλάδα.</p>
-        <p>Πιστεύω ότι μια καλή απόφαση ξεκινά από μια καθαρή εξήγηση. Γι' αυτό σε ακούω πρώτα, σου εξηγώ απλά και αποφασίζεις εσύ.</p>
+        <p>Είμαι οικονομολόγος και συνεργάζομαι με τη NN Hellas ως ασφαλιστικός και χρηματοοικονομικός σύμβουλος. Βοηθάω οικογένειες και επιχειρήσεις σε όλη τη Βόρεια Ελλάδα.</p>
+        <p>Πιστεύω ότι μια καλή απόφαση ξεκινά από μια καθαρή εξήγηση.</p>
+      </div>
         <ul className="cv">
           <li><b>NN Hellas</b><span>Ασφαλιστικός &amp; Χρηματοοικονομικός Σύμβουλος, από τον Δεκέμβριο 2025</span></li>
           <li><b>Τράπεζα της Ελλάδος</b><span>Πιστοποιημένος ασφαλιστικός διαμεσολαβητής</span></li>
           <li><b>Πανεπιστήμιο Μακεδονίας</b><span>Πτυχίο Οικονομικών Επιστημών</span></li>
           <li><b>Πανεπιστήμιο Μακεδονίας</b><span>MSc Εφαρμοσμένη Οικονομική &amp; Χρηματοοικονομική (ολοκληρώνεται)</span></li>
         </ul>
-        <div className="actions"><a className="btn" href="#rantevou">Ας γνωριστούμε</a><a className="btn ghost" href={'tel:' + PHONE}>{PHONE}</a></div>
-      </div>
     </section>
 
     <h2 className="section">Τρία βήματα, καμία βιασύνη</h2>
-    <div className="grid steps">{[
+    <div className="stack">{[
       ['1','Σε ακούω','Μου λες τι σε απασχολεί, τι έχεις ήδη και τι θέλεις να προστατέψεις. Χωρίς πίεση και χωρίς υποχρέωση.'],
       ['2','Σου δείχνω επιλογές','Βλέπουμε μαζί τις λύσεις που ταιριάζουν και τι κοστίζει η καθεμιά, με απλά λόγια.'],
-      ['3','Μένω δίπλα σου','Σε μια αποζημίωση, σε μια αλλαγή στη ζωή σου ή απλώς για μια ερώτηση. Ένα τηλέφωνο είμαι.']].map(([n,t,d]) =>
-      <div className="card" key={n}><span className="num">{n}</span><h3>{t}</h3><p>{d}</p></div>)}</div>
+      ['3','Μένω δίπλα σου','Σε μια αποζημίωση, σε μια αλλαγή στη ζωή σου ή απλώς για μια ερώτηση. Ένα τηλέφωνο είμαι.']].map(([n,t,d], i) =>
+      <div className="card step" key={n} style={{ ['--i' as string]: i }}><span className="step-n">{n}</span><div><h3>{t}</h3><p>{d}</p></div></div>)}</div>
 
     <h2 className="section" id="ypiresies">Πού μπορώ να βοηθήσω</h2>
     <div className="grid two">
@@ -202,15 +214,22 @@ function Privacy() {
 
 export default function App() {
   const [route, setRoute] = useState(read)
-  useEffect(() => { const f = () => { setRoute(read()); window.scrollTo(0, 0) }; addEventListener('hashchange', f); return () => removeEventListener('hashchange', f) }, [])
+  const [menu, setMenu] = useState(false)
+  useEffect(() => { const f = () => { setRoute(read()); setMenu(false); window.scrollTo(0, 0) }; addEventListener('hashchange', f); return () => removeEventListener('hashchange', f) }, [])
+  useEffect(() => {
+    if (!menu) return
+    const k = (e: KeyboardEvent) => { if (e.key === 'Escape') setMenu(false) }
+    addEventListener('keydown', k); return () => removeEventListener('keydown', k)
+  }, [menu])
   useFx(route)
   const active = route.startsWith('arthro-') ? 'blog' : route === 'programmata' ? '' : ['syntaxi','checkup','konta','kefalaia'].includes(route) ? 'ergaleia' : route
   return <>
     <div className="draft">Προεπισκόπηση · εκκρεμεί έγκριση πριν δημοσιευτεί</div>
-    <header><div className="wrap bar">
+    <header className={menu ? 'open' : undefined}><div className="pill">
       <a className="brand" href="#arxiki"><img className="mark" src={mark} alt="" /><span><b>Κόλτσης Χρήστος</b><small>Insurance &amp; Financial Advisor</small></span></a>
+      <nav id="menu" aria-label="Κύριο μενού">{NAV.map(([k,l]) => <a key={k} href={'#' + k} aria-current={active === k ? 'page' : undefined} onClick={() => setMenu(false)}>{l}</a>)}</nav>
       <a className="btn book" href="#rantevou">Ραντεβού</a>
-      <nav>{NAV.map(([k,l]) => <a key={k} href={'#' + k} aria-current={active === k ? 'page' : undefined}>{l}</a>)}</nav>
+      <button className="burger" aria-expanded={menu} aria-controls="menu" aria-label={menu ? 'Κλείσιμο μενού' : 'Άνοιγμα μενού'} onClick={() => setMenu(m => !m)}><i /><i /><i /></button>
     </div></header>
     <main className="wrap">
       {route === 'ergaleia' ? <ToolsPage /> : route === 'syntaxi' ? <Pension /> : route === 'checkup' ? <Checkup /> : route === 'kefalaia' ? <Funds /> : route === 'konta' ? <Near /> : route === 'sxetika' ? <Home /> : route === 'programmata' ? <Programs /> : route === 'idiotes' ? <Individuals /> : route === 'epixeiriseis' ? <Business /> : route === 'rantevou' ? <Booking /> : route === 'blog' ? <><h1>Άρθρα</h1><p className="lead">Μικρές εξηγήσεις για όσα αξίζει να ξέρεις.</p><Posts /></> :
